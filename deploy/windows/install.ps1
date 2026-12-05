@@ -74,9 +74,9 @@ $envText = @"
 # Generado por install.ps1 el $(Get-Date -Format 'yyyy-MM-dd HH:mm'). No compartir.
 DATABASE_URL=postgresql://${dbUser}:${dbPwd}@127.0.0.1:5432/${dbName}
 SESSION_SECRET=$(New-Secret 48)
-# Se entra por HTTPS (Tailscale Serve): la cookie de sesión va marcada Secure.
+# Se entra por HTTPS (Tailscale Funnel): la cookie de sesión va marcada Secure.
 COOKIE_SECURE=true
-# Nadie puede crearse cuenta desde /register. Las cuentas
+# Está en internet: nadie puede crearse cuenta desde /register. Las cuentas
 # llegan con import-data.ps1. Para abrirlo un momento: false y reinicia la tarea.
 REGISTRATION_CLOSED=true
 "@

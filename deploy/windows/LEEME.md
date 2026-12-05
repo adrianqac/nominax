@@ -1,12 +1,12 @@
 # Nominax en Windows Server
 
 Va en el mismo servidor que Petite Sunshine, pero por separado: su propia
-carpeta, su propia base, su propio puerto local (3003) y su propio puerto en
-Tailscale (8443).
+carpeta, su propia base, su propio puerto local (3003) y su propio puerto
+público en Tailscale Funnel (8443).
 
 ```
-Tus dispositivos con Tailscale ──HTTPS──▶ https://<servidor>.<tailnet>.ts.net:8443
-                                                  │  (Tailscale Serve; el 443 es de Petite)
+Internet ──HTTPS──▶ https://<servidor>.<tailnet>.ts.net:8443
+                                                  │  (Tailscale Funnel; el 443 es de Petite)
                                                   ▼
                            Nominax (Node, 127.0.0.1:3003, tarea "Nominax")
                                                   │
@@ -14,9 +14,9 @@ Tus dispositivos con Tailscale ──HTTPS──▶ https://<servidor>.<tailnet>
                             PostgreSQL 16 (127.0.0.1:5432, base "nominax")
 ```
 
-No se abre ningún puerto en el router ni en el firewall, y la app **no** queda
-en internet: solo entran los dispositivos conectados a tu cuenta de Tailscale.
-Tailscale pone el HTTPS.
+No se abre ningún puerto en el router ni en el firewall: Tailscale Funnel pone
+el HTTPS y la conexión sale desde el servidor hacia fuera. La app queda abierta
+a internet, como Petite Sunshine; por eso el registro de cuentas está cerrado.
 
 Todo vive en `C:\Nominax`:
 
@@ -94,30 +94,31 @@ Para comprobarlo, abre `http://127.0.0.1:3003` en el navegador del servidor.
 4. Entra con tus mismos usuarios y contraseñas, y borra `nominax-datos.sql`
    del servidor y de tu computadora.
 
-## 5. Entrar por Tailscale
+## 5. Publicarlo en internet (Tailscale Funnel)
 
-Tailscale ya está instalado en el servidor (lo usa Petite Sunshine), con
-MagicDNS y **HTTPS Certificates** activados en
-https://login.tailscale.com/admin/dns. En PowerShell **como Administrador**:
+Tailscale ya está instalado en el servidor y Petite Sunshine ya sale por Funnel,
+así que MagicDNS, **HTTPS Certificates** y el permiso de Funnel ya están
+activados. En PowerShell **como Administrador**:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File C:\deploy\nominax-windows\install-tailscale.ps1
 ```
 
-Publica Nominax en el puerto **8443** del nombre del servidor en Tailscale. El
-443 sigue siendo de Petite Sunshine y no se toca: si el 8443 ya apuntara a otra
-cosa, el script se detiene sin cambiar nada (entonces usa `-HttpsPort 10000`).
+Publica Nominax en el puerto **8443** del nombre del servidor. El 443 sigue
+siendo de Petite Sunshine y no se toca: si el 8443 ya apuntara a otra cosa, el
+script se detiene sin cambiar nada (entonces usa `-HttpsPort 10000`; Funnel
+solo admite 443, 8443 y 10000).
 
 Al final muestra la dirección, algo como
-`https://servidor.tu-tailnet.ts.net:8443`. Ábrela desde cualquier dispositivo
-con Tailscale y tu misma cuenta, y entra con tu usuario. La configuración
-sobrevive a los reinicios.
+`https://servidor.tu-tailnet.ts.net:8443`. Ábrela desde cualquier navegador,
+sin Tailscale (la primera vez el DNS público puede tardar unos minutos), y
+entra con tu usuario. La configuración sobrevive a los reinicios.
 
 > La sesión exige HTTPS. Por eso solo se puede entrar por la dirección de
 > Tailscale o por `127.0.0.1` en el propio servidor; por la IP de la red local
 > con `http://` no se puede iniciar sesión, y es a propósito.
 >
-> **El registro está cerrado:** nadie puede crearse una cuenta desde la app.
+> **El registro está cerrado:** nadie puede crearse una cuenta desde internet.
 > Si alguna vez necesitas una cuenta nueva, pon `REGISTRATION_CLOSED=false` en
 > `C:\Nominax\.env`, reinicia la tarea, créala en `/register` y vuelve a
 > ponerlo en `true` (y reinicia otra vez).
@@ -146,7 +147,7 @@ atendiendo mientras compila y solo se detiene durante el reemplazo. Si el
 | Ver si corre | `Get-ScheduledTask Nominax` (State = Running) |
 | Reiniciar la app | `Stop-ScheduledTask Nominax; Start-ScheduledTask Nominax` |
 | Ver errores | `Get-Content C:\Nominax\logs\app.log -Tail 50` |
-| Ver Tailscale | `tailscale serve status` (Nominax en `:8443`, Petite en `:443`) |
+| Ver Tailscale | `tailscale funnel status` (Nominax en `:8443`, Petite en `:443`) |
 | Respaldo a mano | `powershell -ExecutionPolicy Bypass -File C:\Nominax\backup.ps1` |
 
 **Respaldos fuera del servidor:** de vez en cuando copia `C:\Nominax\backups\`
