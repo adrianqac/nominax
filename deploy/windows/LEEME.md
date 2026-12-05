@@ -150,6 +150,7 @@ atendiendo mientras compila y solo se detiene durante el reemplazo. Si el
 | Reiniciar la app | `Stop-ScheduledTask Nominax; Start-ScheduledTask Nominax` |
 | Ver errores | `Get-Content C:\Nominax\logs\app.log -Tail 50` |
 | Ver Tailscale | `tailscale funnel status` (Nominax en `:10000`, Petite en `:8443`) |
+| Contraseña olvidada | `powershell -ExecutionPolicy Bypass -File C:\Nominax\set-password.ps1 -Usuario adrian` |
 | Respaldo a mano | `powershell -ExecutionPolicy Bypass -File C:\Nominax\backup.ps1` |
 
 **Respaldos fuera del servidor:** de vez en cuando copia `C:\Nominax\backups\`

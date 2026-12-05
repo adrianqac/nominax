@@ -30,7 +30,7 @@ Rename-Item "$InstallDir\app" 'app.prev'
 Rename-Item "$InstallDir\tools" 'tools.prev'
 Copy-Tree "$PSScriptRoot\app" "$InstallDir\app"
 Copy-Tree "$PSScriptRoot\tools" "$InstallDir\tools"
-Copy-Item "$PSScriptRoot\run.cmd", "$PSScriptRoot\common.ps1", "$PSScriptRoot\backup.ps1", "$PSScriptRoot\update.ps1", "$PSScriptRoot\import-data.ps1" $InstallDir -Force
+Copy-Item "$PSScriptRoot\run.cmd", "$PSScriptRoot\common.ps1", "$PSScriptRoot\backup.ps1", "$PSScriptRoot\update.ps1", "$PSScriptRoot\import-data.ps1", "$PSScriptRoot\set-password.ps1" $InstallDir -Force
 
 Write-Host '==> Aplicando migraciones'
 Invoke-Node $InstallDir @("tools\migrate.mjs", "tools\migrations")

@@ -34,7 +34,7 @@ foreach ($d in 'app', 'tools') {
     robocopy "$PSScriptRoot\$d" "$InstallDir\$d" /E /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Falló la copia de $d (robocopy $LASTEXITCODE)" }
 }
-Copy-Item "$PSScriptRoot\run.cmd", "$PSScriptRoot\common.ps1", "$PSScriptRoot\backup.ps1", "$PSScriptRoot\update.ps1", "$PSScriptRoot\import-data.ps1" $InstallDir
+Copy-Item "$PSScriptRoot\run.cmd", "$PSScriptRoot\common.ps1", "$PSScriptRoot\backup.ps1", "$PSScriptRoot\update.ps1", "$PSScriptRoot\import-data.ps1", "$PSScriptRoot\set-password.ps1" $InstallDir
 
 # --- 2. Base de datos ---------------------------------------------------------
 Write-Host "`n==> Creando la base de datos"

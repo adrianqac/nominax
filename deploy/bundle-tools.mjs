@@ -1,5 +1,5 @@
 /**
- * Empaqueta los scripts de base de datos (migrate, import-data) en archivos
+ * Empaqueta los scripts de base de datos (migrate, import-data, set-password) en archivos
  * .mjs autocontenidos que solo necesitan Node, y copia las migraciones.
  * Lo usan deploy/build-windows.sh (Linux) y deploy/windows/update-from-git.ps1
  * (en el propio servidor), así los dos arman exactamente la misma carpeta tools.
@@ -22,7 +22,7 @@ mkdirSync(out, { recursive: true });
 // pg y compañía usan require(); en un bundle ESM hace falta uno de verdad.
 const banner = 'import { createRequire as __cr } from "node:module"; const require = __cr(import.meta.url);';
 
-for (const script of ["migrate", "import-data"]) {
+for (const script of ["migrate", "import-data", "set-password"]) {
   await build({
     entryPoints: [path.join(root, "scripts", `${script}.ts`)],
     bundle: true,
