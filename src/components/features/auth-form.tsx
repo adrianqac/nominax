@@ -6,7 +6,7 @@ import { loginAction, registerAction, type AuthFormState } from "@/app/actions/a
 import { errorText } from "@/lib/i18n";
 import { useT } from "@/lib/i18n/client";
 
-export function AuthForm({ mode }: { mode: "login" | "register" }) {
+export function AuthForm({ mode, allowRegister = true }: { mode: "login" | "register"; allowRegister?: boolean }) {
   const t = useT();
   const a = t.auth;
   const isLogin = mode === "login";
@@ -42,6 +42,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           {isLogin ? a.signIn : a.createAccount}
         </button>
       </div>
+      {(!isLogin || allowRegister) && (
       <p className="hint mt-4">
         {isLogin ? (
           <>{a.noAccount} <Link href="/register" className="ok">{a.createOne}</Link></>
@@ -49,6 +50,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           <>{a.haveAccount} <Link href="/login" className="ok">{a.signIn}</Link></>
         )}
       </p>
+      )}
     </form>
   );
 }

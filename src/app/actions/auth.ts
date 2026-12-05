@@ -9,6 +9,7 @@ import { users } from "@/db/schema";
 import { createSession, deleteSession } from "@/lib/session";
 import { credentialsSchema, registerSchema } from "@/lib/validation";
 import { LOCALE_COOKIE, parseLocale } from "@/lib/i18n";
+import { isRegistrationOpen } from "@/lib/registration";
 
 const BCRYPT_ROUNDS = 10;
 
@@ -19,6 +20,7 @@ export interface AuthFormState {
 }
 
 export async function registerAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  if (!isRegistrationOpen()) redirect("/login");
   const parsed = registerSchema.safeParse({
     username: formData.get("username"),
     password: formData.get("password"),

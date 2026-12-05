@@ -113,3 +113,9 @@ npm run db:import-json -- <tu_usuario> payroll-backup.json
 | `npm run db:generate` | genera una migración tras cambiar `schema.ts` |
 | `npm run db:migrate` | aplica las migraciones |
 | `npm run db:studio` | explorador visual de la BD |
+
+## Producción (Windows Server)
+
+Va en el mismo servidor que Petite Sunshine, detrás de un túnel de Cloudflare
+propio. Instalación, carga de datos (`deploy/export-data.sh` +
+`import-data.ps1`) y actualizaciones: **[deploy/windows/LEEME.md](deploy/windows/LEEME.md)**.
