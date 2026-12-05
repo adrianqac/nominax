@@ -51,7 +51,18 @@ try {
         # Si alguien editó archivos dentro del clon, mejor detenerse que mezclar a ciegas.
         $dirty = git status --porcelain --untracked-files=no
         if ($dirty) { throw "El clon tiene cambios locales; revísalos con 'git status' antes de actualizar:`n$dirty" }
+        $before = (Get-FileHash $PSCommandPath).Hash
         Invoke-Checked 'git pull' { git pull --ff-only }
+        # PowerShell ya leyó este script antes del pull: si el pull lo cambió,
+        # se vuelve a lanzar la versión nueva (sin repetir el pull).
+        if ((Get-FileHash $PSCommandPath).Hash -ne $before) {
+            Write-Host '==> Este script cambió con el pull; se vuelve a lanzar la versión nueva'
+            $again = @{ InstallDir = $InstallDir; StageDir = $StageDir; SkipPull = $true }
+            if ($Install) { $again.Install = $true }
+            if ($SkipTests) { $again.SkipTests = $true }
+            & $PSCommandPath @again
+            return
+        }
     }
     Write-Host "Versión a instalar: $(git log -1 --format='%h %s (%ci)')"
 
