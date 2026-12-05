@@ -6,7 +6,7 @@ set "BASE=%~dp0"
 cd /d "%BASE%app"
 set NODE_ENV=production
 set PORT=3003
-rem Solo escucha en la propia máquina: desde fuera se entra por el túnel de Cloudflare.
+rem Solo escucha en la propia máquina: desde fuera se entra por Tailscale Serve.
 set HOSTNAME=127.0.0.1
 if not exist "%BASE%logs" mkdir "%BASE%logs"
 

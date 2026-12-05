@@ -36,7 +36,7 @@ if (-not $Install -and -not $installed) { throw "No hay instalación en $Install
 
 $Repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 if ((Test-Path $InstallDir) -and $Repo -eq (Resolve-Path $InstallDir).Path) {
-    throw 'El clon del repositorio no puede ser la carpeta de la instalación. Clónalo aparte, p. ej. en C:\src\nominax.'
+    throw 'El clon del repositorio no puede ser la carpeta de la instalación. Clónalo aparte, p. ej. en C:\deploy\nominax.'
 }
 
 function Invoke-Checked([string]$what, [scriptblock]$cmd) {

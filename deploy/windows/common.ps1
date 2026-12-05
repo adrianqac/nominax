@@ -1,9 +1,8 @@
-﻿# Funciones compartidas por install.ps1, update.ps1, backup.ps1, import-data.ps1 e install-tunnel.ps1.
+﻿# Funciones compartidas por install.ps1, update.ps1, backup.ps1, import-data.ps1 e install-tailscale.ps1.
 
 $ErrorActionPreference = 'Stop'
 $TaskName = 'Nominax'
 $BackupTaskName = 'Nominax-Respaldo'
-$TunnelTaskName = 'Nominax-Tunel'
 # Petite Sunshine usa el 3002 en el mismo servidor.
 $AppPort = 3003
 
