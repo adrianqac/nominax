@@ -74,7 +74,8 @@ try {
     $App = Join-Path $Out 'app'
     Copy-Tree "$Repo\.next\standalone" $App
     Copy-Tree "$Repo\.next\static" "$App\.next\static"
-    Copy-Tree "$Repo\public" "$App\public"
+    # public\ puede no existir: git no guarda carpetas vacías.
+    if (Test-Path "$Repo\public") { Copy-Tree "$Repo\public" "$App\public" }
 
     # En el servidor solo hace falta esto; el rastreo de Next puede arrastrar
     # otros archivos del proyecto.
