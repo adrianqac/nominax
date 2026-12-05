@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de diseño (mismos de payroll-app.html). Se exponen también a
+ * Tailwind vía @theme para usarlos como utilidades: bg-paper, text-muted,
+ * border-rule, text-brand, etc.
+ */
+:root {
+  --paper: #f5f7f3; --surface: #ffffff; --ink: #1b2420; --muted: #5b6862; --rule: #d3dcd5;
+  --green: #2f5d4c; --on-green: #ffffff; --green-soft: #e3ede7; --stub: #fbfcf8; --warn: #a8452a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131916; --surface: #1b231f; --ink: #e6ece8; --muted: #9ba9a1; --rule: #34423b;
+    --green: #86c7ab; --on-green: #10201a; --green-soft: #22322b; --stub: #1e2823; --warn: #e6937a;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131916; --surface: #1b231f; --ink: #e6ece8; --muted: #9ba9a1; --rule: #34423b;
+  --green: #86c7ab; --on-green: #10201a; --green-soft: #22322b; --stub: #1e2823; --warn: #e6937a;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-brand: var(--green);
+  --color-on-brand: var(--on-green);
+  --color-brand-soft: var(--green-soft);
+  --color-warn: var(--warn);
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  :root {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans);
+    font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%;
+  }
+  h1 { font-size: 2rem; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -.02em }
+  h2 { font-size: 1.15rem; margin: 0 0 12px; font-weight: 700 }
+  h3 { font-size: .95rem; margin: 22px 0 8px; font-weight: 700 }
+  label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin: 0 0 4px }
+  input[type=text], input[type=number], input[type=date], input[type=password], select {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; min-height: 44px;
+  }
+  input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+    outline: 3px solid var(--green); outline-offset: 2px;
+  }
+}
+
+/* Componentes portados tal cual del HTML original. */
+@layer components {
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{width:100%;margin:0 auto;padding:0 clamp(16px,4vw,48px) 48px}
+  
+  .site-header{padding:22px 0 6px}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .co{min-width:0;flex:1 1 200px;max-width:320px}
+  .co select{font-weight:700}
+  .sub{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+  
+  .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);
+    padding:12px 0 10px;display:flex;gap:6px;border-bottom:1px solid var(--rule);margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:1 0 auto;font:inherit;font-weight:600;font-size:.88rem;padding:9px 12px;border-radius:999px;
+    border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+  .tabs a[aria-current="page"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+  
+  .field{margin-bottom:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink);font-weight:500;margin:0 0 12px}
+  .check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
+  .hint{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+  .ok{color:var(--green);font-weight:600}
+  .err{color:var(--warn);font-weight:600}
+  
+  .btn{font:inherit;font-weight:700;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer;
+    border:1px solid var(--green);background:var(--green);color:var(--on-green)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--green)}
+  .btn.danger{background:transparent;color:var(--warn);border-color:var(--warn)}
+  .btn.block{width:100%}
+  .btn.small{min-height:38px;padding:7px 12px;font-size:.88rem}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  
+  .seg{display:inline-flex;max-width:100%;overflow-x:auto;border:1px solid var(--rule);border-radius:999px;margin-bottom:14px;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{white-space:nowrap;flex:none;font:inherit;font-weight:600;font-size:.88rem;padding:8px 16px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+  
+  .empty{border:1px dashed var(--rule);border-radius:14px;padding:24px 18px;text-align:center;color:var(--muted)}
+  .empty p{margin:0 0 14px}
+  
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;align-items:start;margin:0;padding:0;list-style:none}
+  .emp{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);
+    border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+  .emp strong{display:block}
+  .emp span{font-size:.85rem;color:var(--muted)}
+  
+  /* The pay stub */
+  .stub{position:relative;background:var(--stub);border:1px solid var(--rule);border-radius:4px 4px 14px 14px;
+    margin-top:22px;padding:22px 18px 16px}
+  .stub::after{content:"";position:absolute;left:-1px;right:-1px;top:-9px;height:16px;
+    background:radial-gradient(circle at 8px 8px,var(--paper) 5px,transparent 5.5px) 0 0/22px 16px repeat-x}
+  .stub-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+  .stub-head strong{font-size:1rem}
+  .stub-head span{font-size:.82rem;color:var(--muted)}
+  .line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.95rem}
+  .line span:first-child{color:var(--muted)}
+  .line.total{border-top:1px solid var(--rule);margin-top:6px;padding-top:10px;font-weight:700}
+  .line.total span:first-child{color:var(--ink)}
+  .net{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:2px solid var(--ink)}
+  .net span:first-child{font-weight:700}
+  .net span:last-child{font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+  .er{margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule)}
+  .er .line{font-size:.85rem}
+  .note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+  
+  details.run{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:0 14px}
+  details.run summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 0}
+  details.run summary::-webkit-details-marker{display:none}
+  details.run summary span{font-size:.85rem;color:var(--muted);display:block}
+  details.run[open]{padding-bottom:12px}
+  
+  .scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:520px}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{font-weight:700;color:var(--muted);font-size:.78rem}
+  tr:last-child td{border-bottom:0}
+  tr.sum td{font-weight:700;background:var(--green-soft)}
+  
+  .q{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .q-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .q-head strong{font-size:1.05rem}
+  .q-head span{font-size:.82rem;color:var(--muted)}
+  .q .line{font-size:.9rem;padding:4px 0}
+  .q .line.total{font-size:.95rem}
+  
+  .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:6px}
+  .bgrid label{font-size:.78rem}
+  .box{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .site-footer{margin-top:28px;font-size:.78rem;color:var(--muted)}
+  .site-footer div{max-width:100ch}
+  .sync{display:inline-block;margin-bottom:6px}
+  .tabs a { text-align: center; text-decoration: none }
+  .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center }
+  .auth { max-width: 380px; margin: 10vh auto 0; padding: 0 16px }
+}
+
+@layer components {
+  .lang { margin: 0; flex: none }
+  .lang form { display: contents }
+  .lang button { padding: 5px 12px; font-size: .8rem }
+  .header-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px }
+}
+
+/*
+ * Diseño responsivo: en pantallas angostas todo va en una columna (como el
+ * HTML original); a partir de 960px los formularios se parten en dos
+ * columnas y las listas/tarjetas llenan el ancho disponible.
+ */
+@layer components {
+  .top-tools { display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px; flex: 1 1 320px; flex-wrap: wrap }
+  .split { display: grid; gap: 8px 40px; grid-template-columns: minmax(0, 1fr) }
+  .split > * { min-width: 0 }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; align-items: start; margin-bottom: 12px }
+  .cards > .q { margin: 0 }
+  @media (min-width: 960px) {
+    .split { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start }
+    .split.side { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px) }
+    .sticky-col { position: sticky; top: 76px }
+    .split > section > h3:first-child { margin-top: 0 }
+    .sticky-col > .stub:first-child { margin-top: 9px }
+    /* Fuera de la columna lateral, un botón "block" de lado a lado se ve
+       desproporcionado en pantallas anchas. */
+    .btn.block { width: auto; min-width: 260px }
+    .sticky-col .btn.block { width: 100% }
+  }
+}

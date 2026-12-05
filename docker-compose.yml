@@ -1,0 +1,18 @@
+# Postgres para desarrollo local. Alternativa a instalar Postgres a mano.
+#   docker compose up -d      (o: podman compose up -d)
+# Usa el puerto 5433 para no chocar con un Postgres ya instalado en 5432.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nominax_app
+      POSTGRES_PASSWORD: nominax_dev
+      POSTGRES_DB: nominax
+    ports:
+      - "5433:5432"
+    volumes:
+      - nominax-pg:/var/lib/postgresql/data
+
+volumes:
+  nominax-pg:
