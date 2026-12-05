@@ -1,9 +1,10 @@
 ﻿<#
   Publica Nominax en internet con Tailscale Funnel, igual que Petite Sunshine:
-  https://<servidor>.<tailnet>.ts.net:8443, con HTTPS y certificado de Tailscale.
-  Petite Sunshine ya usa Funnel en el mismo servidor (puerto 443): Nominax va en
-  otro puerto del mismo nombre (8443), así no se tocan. El script se niega a
-  seguir si ese puerto ya apunta a otra cosa. Funnel solo admite 443, 8443 y 10000.
+  https://<servidor>.<tailnet>.ts.net:10000, con HTTPS y certificado de Tailscale.
+  Funnel solo admite 443, 8443 y 10000. En el servidor, Petite Sunshine usa el
+  8443 y Windows (HTTP.sys/IIS) ocupa el 443: desde el propio servidor esa
+  dirección da un 404 de Windows. Por eso Nominax va en el 10000. El script se
+  niega a seguir si el puerto ya apunta a otra cosa.
 
   Antes (una vez, ver LEEME.md):
     - Tailscale instalado en el servidor y con sesión iniciada.
@@ -12,16 +13,15 @@
       Petite Sunshine sale por Funnel).
 
   Uso, en PowerShell como Administrador:
-    powershell -ExecutionPolicy Bypass -File .\install-tailscale.ps1 [-HttpsPort 8443]
+    powershell -ExecutionPolicy Bypass -File .\install-tailscale.ps1 [-HttpsPort 10000]
 
   Para quitarlo:  tailscale funnel --https=<puerto> off
 #>
 param(
     [string]$InstallDir = 'C:\Nominax',
-    # Puerto HTTPS en el nombre del servidor dentro de Tailscale. El 443 es de
-    # Petite Sunshine. Si el 8443 estuviera ocupado, prueba con 10000.
+    # Puerto HTTPS público. 8443 = Petite Sunshine; 443 lo ocupa Windows en el servidor.
     [ValidateSet(443, 8443, 10000)]
-    [int]$HttpsPort = 8443
+    [int]$HttpsPort = 10000
 )
 
 . "$PSScriptRoot\common.ps1"
@@ -50,13 +50,13 @@ $current = & $ts funnel status --json 2>$null | Out-String
 if ($current.Trim() -and $current.Trim() -ne '{}') {
     $cfg = $current | ConvertFrom-Json
     if ($cfg.TCP."$HttpsPort" -and -not $cfg.TCP."$HttpsPort".HTTPS) {
-        throw "El puerto $HttpsPort de Tailscale ya se usa para otra cosa. Usa otro: -HttpsPort 10000"
+        throw "El puerto $HttpsPort de Tailscale ya se usa para otra cosa. Revisa 'tailscale funnel status' y elige otro con -HttpsPort."
     }
     $web = $cfg.Web."${dnsName}:$HttpsPort"
     if ($web) {
         $proxies = @($web.Handlers.PSObject.Properties.Value | ForEach-Object { $_.Proxy })
         if ($proxies | Where-Object { $_ -and $_ -ne $target }) {
-            throw "El puerto $HttpsPort de Tailscale ya apunta a otra cosa ($($proxies -join ', ')). Usa otro: -HttpsPort 10000"
+            throw "El puerto $HttpsPort de Tailscale ya apunta a otra cosa ($($proxies -join ', ')). Revisa 'tailscale funnel status' y elige otro con -HttpsPort."
         }
     }
 }

@@ -2,11 +2,11 @@
 
 Va en el mismo servidor que Petite Sunshine, pero por separado: su propia
 carpeta, su propia base, su propio puerto local (3003) y su propio puerto
-público en Tailscale Funnel (8443).
+público en Tailscale Funnel (10000).
 
 ```
-Internet ──HTTPS──▶ https://<servidor>.<tailnet>.ts.net:8443
-                                                  │  (Tailscale Funnel; el 443 es de Petite)
+Internet ──HTTPS──▶ https://server.tail0cc880.ts.net:10000
+                                                  │  (Tailscale Funnel; Petite va en el 8443)
                                                   ▼
                            Nominax (Node, 127.0.0.1:3003, tarea "Nominax")
                                                   │
@@ -104,15 +104,17 @@ activados. En PowerShell **como Administrador**:
 powershell -ExecutionPolicy Bypass -File C:\deploy\nominax-windows\install-tailscale.ps1
 ```
 
-Publica Nominax en el puerto **8443** del nombre del servidor. El 443 sigue
-siendo de Petite Sunshine y no se toca: si el 8443 ya apuntara a otra cosa, el
-script se detiene sin cambiar nada (entonces usa `-HttpsPort 10000`; Funnel
-solo admite 443, 8443 y 10000).
+Publica Nominax en **https://server.tail0cc880.ts.net:10000**. Funnel solo
+admite los puertos 443, 8443 y 10000 en ese nombre:
 
-Al final muestra la dirección, algo como
-`https://servidor.tu-tailnet.ts.net:8443`. Ábrela desde cualquier navegador,
-sin Tailscale (la primera vez el DNS público puede tardar unos minutos), y
-entra con tu usuario. La configuración sobrevive a los reinicios.
+| Puerto | Quién |
+| --- | --- |
+| 443 | Ocupado por Windows (HTTP.sys/IIS): desde el propio servidor da un 404 de Windows |
+| 8443 | Petite Sunshine |
+| 10000 | Nominax |
+
+Si el puerto ya apuntara a otra cosa, el script se detiene sin cambiar nada.
+La configuración sobrevive a los reinicios.
 
 > La sesión exige HTTPS. Por eso solo se puede entrar por la dirección de
 > Tailscale o por `127.0.0.1` en el propio servidor; por la IP de la red local
@@ -147,7 +149,7 @@ atendiendo mientras compila y solo se detiene durante el reemplazo. Si el
 | Ver si corre | `Get-ScheduledTask Nominax` (State = Running) |
 | Reiniciar la app | `Stop-ScheduledTask Nominax; Start-ScheduledTask Nominax` |
 | Ver errores | `Get-Content C:\Nominax\logs\app.log -Tail 50` |
-| Ver Tailscale | `tailscale funnel status` (Nominax en `:8443`, Petite en `:443`) |
+| Ver Tailscale | `tailscale funnel status` (Nominax en `:10000`, Petite en `:8443`) |
 | Respaldo a mano | `powershell -ExecutionPolicy Bypass -File C:\Nominax\backup.ps1` |
 
 **Respaldos fuera del servidor:** de vez en cuando copia `C:\Nominax\backups\`

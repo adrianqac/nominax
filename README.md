@@ -117,5 +117,5 @@ npm run db:import-json -- <tu_usuario> payroll-backup.json
 ## Producción (Windows Server)
 
 Va en el mismo servidor que Petite Sunshine y sale a internet por Tailscale Funnel
-(puerto 8443), como Petite. Instalación, carga de datos (`deploy/export-data.sh` +
+(puerto 10000; Petite usa el 8443). Instalación, carga de datos (`deploy/export-data.sh` +
 `import-data.ps1`) y actualizaciones: **[deploy/windows/LEEME.md](deploy/windows/LEEME.md)**.
